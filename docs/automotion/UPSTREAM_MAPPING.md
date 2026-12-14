@@ -1,6 +1,6 @@
 # Phase 1 改造映射
 
-状态：PARTIAL，以下为待验收方案。
+状态：DONE，以下改造映射待验收。
 
 | 动作 | 上游入口 | 目标 |
 |---|---|---|
@@ -10,4 +10,4 @@
 | 新增 | 待定 | 动画代码隔离与验证、素材许可履历、可编辑工程、自动审片与局部返工 |
 | 后期重构 | studio/app.py | 在稳定的编排接口上建设 React 工作台 |
 
-本轮只标记了 LTX 相关源码及文档，完整模型、配置和图节点清单待审计。
+LTX 链路从 config.toml 的 video 配置进入 registry，再由 creative/pipeline.py 和 clips.py 调用。ComfyUI 图使用 CheckpointLoaderSimple、LTX 类型 CLIPLoader、LTXVPreprocess、LTXVConditioning、LTXVImgToVideo 和采样器，最后通过 VAEDecode、CreateVideo、SaveVideo 输出片段。LTX 专用节点及两份权重见依赖许可审计。共享的 ComfyUI 图像能力列入保留范围。

@@ -1,8 +1,8 @@
 # Phase 1 源码审计
 
-状态：PARTIAL。基线为 mne03005-png/OpenVideoStudio 的 main，提交 175da9960411fbe740932b0a08d57e32a4a36a18，记录日期 2026-12-14。
+状态：DONE，待验收。基线为 mne03005-png/OpenVideoStudio 的 main，提交 175da9960411fbe740932b0a08d57e32a4a36a18，记录日期 2026-12-14。
 
-GitHub REST API 确认提交并建立 Fork bixin110/OpenVideoStudio。已核实 main、develop、feature/phase-01-audit 均指向以上 SHA。Git HTTPS clone 在连接 github.com:443 时失败，随后从 codeload 获取该 SHA 的 ZIP，解压到 OpenVideoStudio-source。该目录没有 Git 历史，本地 upstream remote 待克隆后配置。
+GitHub REST API 确认提交并建立 Fork bixin110/OpenVideoStudio。首次 Git HTTPS 克隆失败时使用固定 SHA 快照。随后恢复克隆到 OpenVideoStudio，解除浅克隆限制，并配置 origin 指向 Fork、upstream 指向原仓库。main 和 develop 跟踪各自远端分支并指向基线提交，当前审计分支含该提交的完整祖先历史。
 
 | 范围 | 已核对的入口 |
 |---|---|
