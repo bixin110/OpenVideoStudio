@@ -7,8 +7,12 @@
 | Git HTTPS 浅克隆 | 失败，连接 github.com:443 超时 |
 | 固定 SHA 源码归档下载及解压 | 成功，目录为 OpenVideoStudio-source |
 | Python 3.13.1 使用 ast.parse 解析 studio 下的 Python 文件 | 成功，共 43 个文件 |
-| FFmpeg 和 ffprobe | 当前 PATH 中未找到 |
-| Python 依赖安装 | 独立虚拟环境执行 `python -m pip install -r OpenVideoStudio-source/studio/requirements.txt`，停在 Gradio wheel 下载。另用 curl 下载，31,398,971 字节的 wheel 两次均在收到约 4–5 MB 后超时 |
+| FFmpeg 和 ffprobe | 从 npm Windows 归档分段下载并校验 SHA-512。FFmpeg 为 N-92722-gf22fcd4483，ffprobe 为 2023-02-13-git-2296078397。仅用于本轮 Windows 基线验证 |
+| Python 依赖安装 | 初次下载 Gradio wheel 超时。按 PyPI 元数据分段下载并核对 SHA-256 后，使用 `python -m pip install --no-index --find-links <wheelhouse> -r OpenVideoStudio-source/studio/requirements.txt` 在 Python 3.13.1 独立环境完成安装。`pip check` 通过 |
 | Windows 测试子集 | 在 studio 下使用现有 Python 3.13.1 和 pytest 9.2.0 执行 `python -m pytest tests/test_config_utils.py tests/test_identity.py -q -p no:cacheprovider`，20 项通过 |
-| Windows 全量测试 | 在同一个现有环境执行 `python -m pytest tests/ -q -p no:cacheprovider`，收集阶段有 8 项导入错误，涉及 gradio、requests、cv2 等缺失依赖 |
-| Windows 界面启动和真实渲染 | 待验证。FFmpeg 发行包通过 Gyan 和 BtbN 下载未完成。npm 归档的首次下载在收到约 4.6 MB 后超时 |
+| Windows 全量测试 | 依赖安装前出现 8 组导入错误。完成安装并加入媒体工具路径后，在 studio 下执行 `python -m pytest tests/ -q -p no:cacheprovider`，101 项通过，用时 15.98 秒 |
+| FFmpeg 工具验证 | 用 testsrc2 和 sine 生成 MP4。ffprobe 核实 H.264 320×180、AAC、时长 2.000 秒。产物 SHA-256 为 B77082B41D6A130B01CB05B99AEDAF6A86C1E3691CF89BE19DC75683CB0FF30B |
+| Windows 界面启动 | 从 studio 执行 `python app.py`。本机回环地址返回 HTTP 200，响应 76,925 字节 |
+| 原版 Media Remix 渲染 | 执行 `python core/render.py <plan> --work-dir <dir> --out <mp4> --render-json <json> --config <toml>`。默认 h264_nvenc/p5 在本次取得的 2018 年 FFmpeg 上无法解析预设。改用单独的 TOML，设置 codec 为 libx264、preset 为 fast，原版代码完成视频转码和合成。ffprobe 确认 H.264 1920×1080、AAC、时长 1.040 秒。产物 SHA-256 为 58867CB122A261C322075418DCA3BD378F2818471135F503A4E107F3E8626994 |
+
+本轮实跑覆盖上游界面和 Media Remix 渲染。Ollama、ComfyUI 和外部 TTS 的完整创作链路未实跑。
